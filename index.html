@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ВоенТех AI — ИИ Преподаватель</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <h1>🛡 ВоенТех AI</h1>
+            <p>ИИ-преподаватель начальной военной и технической подготовки</p>
+        </div>
+    </header>
+
+    <nav>
+        <a href="#about">О проекте</a>
+        <a href="#topics">Темы</a>
+        <a href="#assistant">ИИ Помощник</a>
+    </nav>
+
+    <section class="hero">
+        <div class="container">
+            <h2>Обучение и подготовка</h2>
+            <p>
+                Изучай основы военной и технической подготовки:
+                безопасность, связь, ориентирование,
+                первая помощь и история техники.
+            </p>
+            <button onclick="document.getElementById('assistant').scrollIntoView({behavior:'smooth'})">
+                Начать обучение
+            </button>
+        </div>
+    </section>
+
+    <section id="about" class="section">
+        <div class="container">
+            <h2>О проекте</h2>
+            <p>
+                ВоенТех AI — виртуальный преподаватель,
+                который помогает изучать начальную военную
+                и техническую подготовку в образовательном формате.
+            </p>
+        </div>
+    </section>
+
+    <section id="topics" class="section cards">
+        <div class="container">
+            <h2>Темы обучения</h2>
+
+            <div class="card-grid">
+
+                <div class="card">
+                    <h3>🧭 Ориентирование</h3>
+                    <p>Карты, компас, навигация.</p>
+                </div>
+
+                <div class="card">
+                    <h3>📡 Связь</h3>
+                    <p>Основы радиосвязи и сигналов.</p>
+                </div>
+
+                <div class="card">
+                    <h3>🚑 Первая помощь</h3>
+                    <p>Базовые действия в экстренных ситуациях.</p>
+                </div>
+
+                <div class="card">
+                    <h3>🛡 Безопасность</h3>
+                    <p>Правила техники безопасности.</p>
+                </div>
+
+                <div class="card">
+                    <h3>📚 История техники</h3>
+                    <p>Развитие техники и оборудования.</p>
+                </div>
+
+                <div class="card">
+                    <h3>🎓 Дисциплина</h3>
+                    <p>Организация, порядок и подготовка.</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="assistant" class="section">
+        <div class="container">
+            <h2>🤖 ИИ-Преподаватель</h2>
+
+            <div class="chat-box" id="chatBox">
+
+                <div class="message ai">
+                    Здравствуйте! Я ваш ИИ-преподаватель.
+                    Спросите про безопасность, ориентирование,
+                    связь, первую помощь или историю техники.
+                </div>
+
+            </div>
+
+            <div class="chat-controls">
+                <input
+                    type="text"
+                    id="userInput"
+                    placeholder="Введите вопрос..."
+                />
+                <button id="askBtn">Спросить</button>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2026 ВоенТех AI | Учебный проект</p>
+    </footer>
+
+<script>
+const input = document.getElementById("userInput");
+const button = document.getElementById("askBtn");
+const chatBox = document.getElementById("chatBox");
+
+const answers = {
+    "первая помощь": [
+        "🚑 При первой помощи важно сначала оценить безопасность места.",
+        "🚑 Нужно проверить сознание и дыхание пострадавшего.",
+        "🚑 Первая помощь помогает сохранить жизнь до приезда специалистов."
+    ],
+
+    "ориентирование": [
+        "🧭 Ориентирование включает работу с картой и компасом.",
+        "🧭 Компас помогает определить стороны света.",
+        "🧭 Важно замечать ориентиры и понимать направление движения."
+    ],
+
+    "связь": [
+        "📡 Связь используется для передачи информации.",
+        "📡 Радиосвязь требует коротких и понятных сообщений.",
+        "📡 Важно соблюдать правила передачи сигналов."
+    ],
+
+    "безопасность": [
+        "🛡 Соблюдение техники безопасности помогает избежать рисков.",
+        "🛡 Перед действиями важно оценить обстановку.",
+        "🛡 Безопасность — это соблюдение инструкций."
+    ],
+
+    "история": [
+        "📚 История техники показывает развитие технологий.",
+        "📚 Раньше техника была механической, сейчас цифровой.",
+        "📚 Изучение истории помогает понять развитие инженерии."
+    ],
+
+    "дисциплина": [
+        "🎓 Дисциплина — это порядок и ответственность.",
+        "🎓 Организованность помогает работать эффективнее.",
+        "🎓 Дисциплина важна в обучении и командной работе."
+    ],
+
+    "компас": [
+        "🧭 Компас помогает определить стороны света.",
+        "🧭 Стрелка компаса показывает север.",
+        "🧭 Компас — один из главных инструментов ориентирования."
+    ],
+
+    "карта": [
+        "🗺 Карта помогает определить маршрут.",
+        "🗺 На карте отмечены ориентиры и направления.",
+        "🗺 Умение читать карту очень полезно."
+    ],
+
+    "аптечка": [
+        "🩹 В аптечке обычно есть бинты, антисептик и пластыри.",
+        "🩹 Аптечка помогает быстро оказать первую помощь.",
+        "🩹 Нужно регулярно проверять содержимое аптечки."
+    ]
+};
+
+const randomReplies = [
+    "🤔 Я пока не понял вопрос. Попробуйте иначе.",
+    "📘 Спросите про связь, безопасность, первую помощь или ориентирование.",
+    "💡 Попробуйте написать ключевые слова: компас, карта, аптечка."
+];
+
+function getRandom(arr) {
+    return arr[Math.floor(Math.random() * arr.length)];
+}
+
+function addMessage(text, type) {
+    const div = document.createElement("div");
+    div.classList.add("message", type);
+    div.textContent = text;
+
+    chatBox.appendChild(div);
+    chatBox.scrollTop = chatBox.scrollHeight;
+}
+
+function answerQuestion() {
+    const question = input.value.trim().toLowerCase();
+
+    if (!question) return;
+
+    addMessage(question, "user");
+
+    let response = null;
+
+    for (let key in answers) {
+        if (question.includes(key)) {
+            response = getRandom(answers[key]);
+            break;
+        }
+    }
+
+    if (!response) {
+        response = getRandom(randomReplies);
+    }
+
+    setTimeout(() => {
+        addMessage(response, "ai");
+    }, 500);
+
+    input.value = "";
+}
+
+button.addEventListener("click", answerQuestion);
+
+input.addEventListener("keypress", function(e) {
+    if (e.key === "Enter") {
+        answerQuestion();
+    }
+});
+</script>
+
+</body>
+</html>
